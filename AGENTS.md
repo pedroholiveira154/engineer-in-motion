@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio
+- All site content lives in src/data/portfolio.ts; components only render it (one place to edit).
+- Animations use CSS + IntersectionObserver, no animation library (keep deps minimal, honor reduced motion).
+- Code comments and README are written in PT-BR (user requirement).
