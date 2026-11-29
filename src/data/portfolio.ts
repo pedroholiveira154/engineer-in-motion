@@ -60,6 +60,9 @@ export type Project = {
   stack: string[];
   results: string[];
   highlight?: string;
+  /** Endereços externos opcionais, exibidos apenas quando informados. */
+  repository?: string;
+  demo?: string;
 };
 
 export const projects: Project[] = [
@@ -104,11 +107,107 @@ export const projects: Project[] = [
       "Painel administrativo e gerenciamento de estoque",
       "Registro de pedidos integrando frontend, backend e banco",
     ],
-    stack: ["HTML", "CSS", "JavaScript", "Bootstrap", "Node.js", "Express", "MySQL"],
+    stack: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "MySQL"],
     results: [
       "Fluxo de pedidos de ponta a ponta, do totem ao registro no banco",
       "Aplicação de conceitos de segurança e arquitetura de software",
     ],
+  },
+  {
+    id: "oceano",
+    tag: "Jogos · Integração com API",
+    title: "Oceano",
+    summary:
+      "Projeto escolar com cinco experiências interativas em uma temática submarina, incluindo jogos e consulta de espécies marinhas.",
+    problem:
+      "Reunir diferentes jogos e dados sobre espécies marinhas em uma experiência com identidade visual única.",
+    goal:
+      "Criar um hub de entretenimento e exploração com páginas conectadas e funcionalidades em JavaScript.",
+    contribution: [
+      "Desenvolvimento de jogo da forca, jogo da velha, troca-palavras e Ocean Clicker",
+      "Consulta de dados reais de espécies na API FishWatch, da NOAA Fisheries",
+      "Animações, efeitos de fundo e navegação entre as páginas",
+      "Persistência da evolução do Ocean Clicker no navegador",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "JSON", "API FishWatch", "Bootstrap"],
+    results: [
+      "Cinco experiências reunidas em um único projeto",
+      "Integração com uma API pública para apresentar informações sobre peixes",
+    ],
+    repository: "https://github.com/pedroholiveira154/Oceano",
+    demo: "https://pedroholiveira154.github.io/Oceano/",
+  },
+  {
+    id: "relatorio",
+    tag: "Automação · Geração de documentos",
+    title: "Relatório de Pedido de Compra",
+    summary:
+      "Gerador de pedidos de compra com cálculo de valores, relatório formatado, exportação em PDF e impressão.",
+    problem:
+      "Transformar os dados de um pedido de compra em um documento organizado para consulta e compartilhamento.",
+    goal:
+      "Centralizar informações do pedido e automatizar a montagem do relatório final.",
+    contribution: [
+      "Formulário para fornecedor, centro de custo, itens, responsáveis e observações",
+      "Cálculo dos totais dos itens e do valor total do pedido",
+      "Montagem do documento com áreas de assinatura",
+      "Exportação em PDF com html2pdf.js e impressão pelo navegador",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "html2pdf.js"],
+    results: [
+      "Relatório gerado a partir dos dados preenchidos no formulário",
+      "Documento pronto para exportação em PDF ou impressão",
+    ],
+    repository: "https://github.com/pedroholiveira154/relatorio",
+    demo: "https://relatorio-black.vercel.app/",
+  },
+  {
+    id: "todo-kanban",
+    tag: "Produtividade · Kanban",
+    title: "Kanban Task Manager",
+    summary:
+      "Quadro de tarefas com colunas A Fazer, Fazendo e Concluído, movimentação por arrastar e soltar e salvamento local.",
+    problem:
+      "Organizar tarefas e acompanhar visualmente o andamento de cada atividade.",
+    goal:
+      "Criar um gerenciador simples que preserve as tarefas e permita atualizar seu status por drag and drop.",
+    contribution: [
+      "Cadastro e remoção de tarefas, com validação de itens vazios e duplicados",
+      "Movimentação entre colunas com a API Drag and Drop",
+      "Contadores automáticos por status e data de criação das tarefas",
+      "Persistência dos dados com LocalStorage e proteção do texto com escape de HTML",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "LocalStorage", "Drag and Drop API"],
+    results: [
+      "Fluxo completo de organização das tarefas em três estados",
+      "Dados preservados no navegador entre acessos",
+    ],
+    repository: "https://github.com/pedroholiveira154/toDo",
+    demo: "https://pedroholiveira154.github.io/toDo/",
+  },
+  {
+    id: "drag-and-drop",
+    tag: "Jogo · Lógica de combinação",
+    title: "Drag and Drop",
+    summary:
+      "Jogo de descoberta em que o jogador arrasta e combina elementos para desbloquear novos itens.",
+    problem:
+      "Criar uma mecânica de descoberta baseada na combinação de dois elementos.",
+    goal:
+      "Permitir experimentar combinações, receber feedback e acompanhar os elementos já descobertos.",
+    contribution: [
+      "Interações de arrastar e soltar com a API Drag and Drop",
+      "Catálogo de elementos e receitas separado da lógica principal",
+      "Combinações independentes da ordem dos elementos",
+      "Contador de descobertas, categorias visuais e mensagens de feedback",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "SweetAlert2", "Drag and Drop API"],
+    results: [
+      "Novos elementos liberados automaticamente após combinações válidas",
+      "Estrutura de dados preparada para incluir novos elementos e receitas",
+    ],
+    repository: "https://github.com/pedroholiveira154/DragAndDrop",
+    demo: "https://pedroholiveira154.github.io/DragAndDrop/",
   },
 ];
 

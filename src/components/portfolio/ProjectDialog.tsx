@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
+import { ExternalLink, Github, X } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 
 /**
@@ -57,6 +57,30 @@ export function ProjectDialog({ project, onClose }: { project: Project | null; o
               </li>
             ))}
           </ul>
+          {(project.demo || project.repository) && (
+            <div className="mt-8 flex flex-wrap gap-3 border-t border-border pt-6">
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                >
+                  <ExternalLink className="size-4" /> Abrir projeto
+                </a>
+              )}
+              {project.repository && (
+                <a
+                  href={project.repository}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                >
+                  <Github className="size-4" /> Ver no GitHub
+                </a>
+              )}
+            </div>
+          )}
         </div>
       )}
     </dialog>

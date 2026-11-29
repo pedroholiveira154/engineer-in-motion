@@ -32,6 +32,12 @@ import fortinetNetworkingPdf from "@/assets/certificados/fortinet-networking.pdf
 import fortinetNetworkingImg from "@/assets/certificados/fortinet-networking.jpg.asset.json";
 import fortinetGettingStartedPdf from "@/assets/certificados/fortinet-getting-started.pdf.asset.json";
 import fortinetGettingStartedImg from "@/assets/certificados/fortinet-getting-started.jpg.asset.json";
+import simparLgpdPdf from "@/assets/certificados/simpar-lgpd.pdf.asset.json";
+import simparLgpdImg from "@/assets/certificados/simpar-lgpd.jpg.asset.json";
+import simparDirecaoPdf from "@/assets/certificados/simpar-direcao-preventiva.pdf.asset.json";
+import simparDirecaoImg from "@/assets/certificados/simpar-direcao-preventiva.jpg.asset.json";
+import simplificaPowerExcelPdf from "@/assets/certificados/simplifica-power-excel.pdf.asset.json";
+import simplificaPowerExcelImg from "@/assets/certificados/simplifica-power-excel.jpg.asset.json";
 
 export type Certificacao = {
   id: string;
@@ -83,6 +89,38 @@ export const certificacoes: Certificacao[] = [
     imagem: aluraExcelImg.url,
     arquivo: aluraExcelPdf.url,
     link: "https://cursos.alura.com.br/degree/certificate/c5aa83e7-8931-4d06-ae8f-394b441e65d2",
+  },
+  {
+    id: "simpar-lgpd-2025",
+    titulo: "LGPD 2025 – Lei Geral de Proteção de Dados",
+    instituicao: "Universidade SIMPAR",
+    data: "jul 2026",
+    categoria: "Dados e Compliance",
+    descricao:
+      "Curso concluído em 9 de julho de 2026, com carga horária de 1 hora e 30 minutos. ID de validação: 14092_DxAX55M4xbbkhmZ0eo1n_6961637.",
+    imagem: simparLgpdImg.url,
+    arquivo: simparLgpdPdf.url,
+  },
+  {
+    id: "simpar-direcao-preventiva",
+    titulo: "Direção Preventiva",
+    instituicao: "Universidade SIMPAR",
+    data: "jul 2026",
+    categoria: "Segurança",
+    descricao: "Curso concluído em 9 de julho de 2026, com carga horária de 1 hora.",
+    imagem: simparDirecaoImg.url,
+    arquivo: simparDirecaoPdf.url,
+  },
+  {
+    id: "simplifica-power-excel-express",
+    titulo: "Power Excel Express",
+    instituicao: "Simplifica Treinamentos",
+    data: "fev 2025",
+    categoria: "Planilhas",
+    descricao:
+      "Curso realizado de 10 a 13 de fevereiro de 2025, com carga horária total de 10 horas.",
+    imagem: simplificaPowerExcelImg.url,
+    arquivo: simplificaPowerExcelPdf.url,
   },
   {
     id: "fortinet-associate-cybersecurity",
