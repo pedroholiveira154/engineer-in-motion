@@ -12,13 +12,15 @@ export const profile = {
     "Conecto Tecnologia da Informação, Engenharia e Automação para desenvolver soluções inteligentes e eficientes.",
   objective:
     "Profissional em formação construindo carreira em Engenharia de Controle e Automação, com a experiência em TI como diferencial.",
-  // EDITAR: substitua pelos seus links reais
   links: {
-    github: "https://github.com/",
-    linkedin: "https://www.linkedin.com/",
-    email: "seu-email@exemplo.com",
-    // EDITAR: coloque o PDF em /public/curriculo.pdf
-    resume: "/curriculo.pdf",
+    github: "https://github.com/pedroholiveira154",
+    linkedin: "https://www.linkedin.com/in/pedro-henrique-oliveira-b63326327/",
+    /**
+     * Currículo (funcionalidade futura): deixe vazio enquanto não houver PDF.
+     * Para ativar, coloque o arquivo em /public/curriculo.pdf e preencha "/curriculo.pdf".
+     * Os botões de download só aparecem quando este campo está preenchido.
+     */
+    resume: "",
   },
 };
 
@@ -176,10 +178,31 @@ export const skillGroups = [
   },
 ];
 
-export const education = [
-  { title: "Formação técnica", org: "SENAI", detail: "EDITAR: nome do curso e período" },
-  { title: "Formação complementar em cibersegurança", org: "Cursos de tecnologia", detail: "EDITAR: instituição e carga horária" },
-  { title: "Cursos Fortinet", org: "Fortinet", detail: "EDITAR: nomes dos cursos concluídos" },
+export type Education = {
+  kind: "Formação escolar" | "Formação técnica";
+  title: string;
+  org: string;
+  /** Ano de conclusão */
+  year: string;
+  detail: string;
+};
+
+/** Formação em ordem cronológica (da mais antiga/ampla para a mais recente). */
+export const education: Education[] = [
+  {
+    kind: "Formação escolar",
+    title: "Ensino Fundamental e Ensino Médio",
+    org: "Escola SESI · instituição privada",
+    year: "2026",
+    detail: "Educação básica completa, com aproximadamente 12 anos de trajetória escolar.",
+  },
+  {
+    kind: "Formação técnica",
+    title: "Técnico em Desenvolvimento de Sistemas",
+    org: "SENAI Nami Jafet",
+    year: "2026",
+    detail: "Curso técnico com foco em desenvolvimento de software, banco de dados e projetos aplicados.",
+  },
 ];
 
 /** Itens da navegação; o id corresponde ao id de cada seção */
@@ -189,5 +212,6 @@ export const navItems = [
   { id: "experiencia", label: "Experiência" },
   { id: "competencias", label: "Competências" },
   { id: "formacao", label: "Formação" },
+  { id: "certificados", label: "Certificados" },
   { id: "contato", label: "Contato" },
 ];

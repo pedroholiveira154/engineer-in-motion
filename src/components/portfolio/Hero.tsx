@@ -56,12 +56,16 @@ export function Hero() {
             >
               Contato
             </a>
+            {/* Botão de currículo só aparece quando o PDF estiver configurado */}
+            {profile.links.resume && (
             <a
               href={profile.links.resume}
+              download
               className="inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-medium text-muted-foreground transition hover:text-foreground active:scale-[0.97]"
             >
               <FileText className="size-4" /> Currículo
             </a>
+            )}
           </div>
         </div>
 

@@ -70,8 +70,9 @@ bun run preview    # ou: npm run preview — visualiza o build localmente
 
 Tudo fica em `src/data/portfolio.ts`. Procure por **`EDITAR`**:
 
-- **Links**: `profile.links` (GitHub, LinkedIn, e-mail).
-- **Currículo**: coloque o arquivo em `public/curriculo.pdf` (ou altere `profile.links.resume`).
+- **Links**: `profile.links` (GitHub, LinkedIn).
+- **Currículo (futuro)**: coloque o PDF em `public/curriculo.pdf` e preencha `profile.links.resume: "/curriculo.pdf"`. Os botões de download só aparecem quando esse campo está preenchido.
+- **Certificados**: adicione objetos em `src/data/certificacoes.ts` (imagens/PDFs em `public/certificados/`). Filtros por instituição e o botão "Mostrar mais" aparecem sozinhos conforme a lista cresce.
 - **Projetos**: adicione objetos ao array `projects` (problema, objetivo, contribuição, tecnologias, resultados).
 - **Experiências / Formação / Competências**: arrays `experiences`, `education` e `skillGroups`.
 - **Cores**: variáveis em `:root` no `src/styles.css`.

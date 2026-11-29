@@ -6,6 +6,7 @@ import { Projects } from "@/components/portfolio/Projects";
 import { Experience } from "@/components/portfolio/Experience";
 import { Skills } from "@/components/portfolio/Skills";
 import { Education } from "@/components/portfolio/Education";
+import { Certifications } from "@/components/portfolio/Certifications";
 import { Contact } from "@/components/portfolio/Contact";
 
 const title = "Pedro Henrique — TI, Engenharia e Automação";
@@ -41,6 +42,7 @@ function Index() {
         <Experience />
         <Skills />
         <Education />
+        <Certifications />
         <Contact />
       </main>
     </>
