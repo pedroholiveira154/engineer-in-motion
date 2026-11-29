@@ -74,7 +74,7 @@ export function Certifications() {
                     >
                       <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-muted">
                         {c.imagem ? (
-                          <img src={c.imagem} alt="" loading="lazy" className="size-full object-cover" />
+                          <img src={c.imagem} alt="" loading="lazy" className="size-full object-contain" />
                         ) : (
                           <div className="grid size-full place-items-center bg-blueprint">
                             <Award className="size-8 text-primary/70" />
