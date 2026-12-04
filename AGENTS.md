@@ -31,7 +31,7 @@ use the editor.
 
 ## Portfolio
 - All site content lives in src/data/portfolio.ts; components only render it (one place to edit).
-- Animations use CSS + IntersectionObserver, no animation library (keep deps minimal, honor reduced motion).
+- Animations use CSS plus small hooks in src/hooks (IntersectionObserver, scroll, canvas), no animation library (keep deps minimal); every effect must switch off under prefers-reduced-motion.
 - Code comments and README are written in PT-BR (user requirement).
 - Certificates live in src/data/certificacoes.ts as a list; the section auto-handles filters, paging and empty fields (adding one never touches components).
 - Resume buttons render only when profile.links.resume is non-empty (no broken/disabled download links).

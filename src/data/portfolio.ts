@@ -4,17 +4,25 @@
  * Itens marcados com "EDITAR" são espaços reservados para dados que ainda precisam ser preenchidos.
  */
 
+import retrato from "@/assets/perfil/pedro-henrique-retrato.jpg.asset.json";
+
 export const profile = {
   name: "Pedro Henrique Bispo de Oliveira",
   shortName: "Pedro Henrique",
   role: "TI · Engenharia · Automação",
   headline:
     "Conecto Tecnologia da Informação, Engenharia e Automação para desenvolver soluções inteligentes e eficientes.",
+  /** Foto exibida no início da página. Para trocar, substitua o arquivo em src/assets/perfil. */
+  photo: retrato.url,
+  /** Áreas alternadas pelo efeito de digitação do início. */
+  typedAreas: ["Tecnologia da Informação", "Engenharia", "Automação", "Desenvolvimento de Software"],
   objective:
     "Profissional em formação construindo carreira em Engenharia de Controle e Automação, com a experiência em TI como diferencial.",
   links: {
     github: "https://github.com/pedroholiveira154",
     linkedin: "https://www.linkedin.com/in/pedro-henrique-oliveira-b63326327/",
+    instagram: "https://www.instagram.com/pedroob_7",
+    email: "pedrohenriiqueoh@gmail.com",
     /**
      * Currículo (funcionalidade futura): deixe vazio enquanto não houver PDF.
      * Para ativar, coloque o arquivo em /public/curriculo.pdf e preencha "/curriculo.pdf".

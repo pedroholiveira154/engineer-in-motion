@@ -162,7 +162,8 @@
   }
 }
 
-html { scroll-behavior: smooth; }
+/* Rolagem suave; o recuo compensa a altura do menu fixo */
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 /* Malha técnica de fundo, inspirada em papel milimetrado de engenharia */
@@ -180,10 +181,38 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .reveal[data-visible="true"] { opacity: 1; transform: none; }
 
 /* Card com brilho que segue o cursor (variáveis --mx/--my definidas em use-pointer-tilt) */
-.tilt-card { transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform .25s ease, border-color .25s ease; }
+.tilt-card { transform: perspective(900px) translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform .25s ease, border-color .25s ease, box-shadow .3s ease; }
+/* Elevação discreta do card, com sombra e contorno dourado */
+.tilt-card:hover, .tilt-card:focus-visible { --lift: -6px; box-shadow: 0 30px 50px -26px oklch(0 0 0 / 85%), 0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent); }
 .tilt-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
   background: radial-gradient(360px circle at var(--mx,50%) var(--my,50%), oklch(0.78 0.11 80 / 10%), transparent 60%); }
 .tilt-card:hover::before, .tilt-card:focus-within::before { opacity: 1; }
+
+/* Entrada do início: surge de baixo para cima, em sequência (atraso definido por elemento) */
+@keyframes hero-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.hero-in { animation: hero-in .7s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Cursor do efeito de digitação */
+@keyframes caret-blink { 50% { opacity: 0; } }
+.type-caret { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: var(--primary); animation: caret-blink 1s steps(1) infinite; }
+
+/* Manchas de luz douradas que se deslocam lentamente ao fundo */
+@keyframes glow-drift { from { transform: translate3d(-6%, -4%, 0) scale(1); } to { transform: translate3d(6%, 5%, 0) scale(1.15); } }
+.hero-glow { position: absolute; border-radius: 9999px; pointer-events: none; filter: blur(70px); will-change: transform;
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%);
+  animation: glow-drift 22s ease-in-out infinite alternate; }
+
+/* Linha dourada que cresce da esquerda para a direita nos links do menu */
+.nav-link { position: relative; }
+.nav-link::after { content: ""; position: absolute; left: .75rem; right: .75rem; bottom: .3rem; height: 1px; background: var(--primary);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.nav-link:hover::after, .nav-link:focus-visible::after, .nav-link[aria-current="true"]::after { transform: scaleX(1); }
+
+/* Linha do tempo: preenchimento controlado por --progress (use-timeline-progress) */
+.timeline-fill { transform: scaleY(var(--progress, 0)); transform-origin: top; transition: transform .25s linear; }
+.timeline-dot { transition: background-color .4s ease, box-shadow .4s ease, transform .4s ease; }
+[data-reached="true"] > .timeline-dot { background: var(--primary); transform: scale(1.15);
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--primary) 16%, transparent); }
 
 dialog::backdrop { background: oklch(0 0 0 / 70%); backdrop-filter: blur(4px); }
 
@@ -191,5 +220,6 @@ dialog::backdrop { background: oklch(0 0 0 / 70%); backdrop-filter: blur(4px); }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .tilt-card { transform: none !important; }
+  .hero-glow, .type-caret { animation: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

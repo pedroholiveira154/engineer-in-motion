@@ -1,16 +1,20 @@
 import { experiences } from "@/data/portfolio";
+import { useTimelineProgress } from "@/hooks/use-timeline-progress";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
-/** Linha do tempo de experiências profissionais, acadêmicas e extracurriculares. */
+/** Linha do tempo de experiências; a linha dourada é preenchida conforme a rolagem. */
 export function Experience() {
+  const timelineRef = useTimelineProgress<HTMLOListElement>();
   return (
     <section id="experiencia" className="mx-auto max-w-6xl px-6 py-28">
       <SectionHeading index="03" label="Experiência" title="Trajetória" />
-      <ol className="relative border-l border-border">
+      <ol ref={timelineRef} className="relative">
+        <span aria-hidden="true" className="absolute top-0 bottom-0 left-0 w-px bg-border" />
+        <span aria-hidden="true" className="timeline-fill absolute top-0 bottom-0 left-0 w-px bg-primary" />
         {experiences.map((exp, i) => (
           <li key={exp.title} className="relative pb-12 pl-8 last:pb-0">
-            <span className="absolute top-1.5 -left-[5px] size-2.5 rounded-full border border-primary bg-background" />
+            <span className="timeline-dot absolute top-1.5 -left-[4.5px] size-2.5 rounded-full border border-primary bg-background" />
             <Reveal delay={i * 60}>
               <div className="group rounded-lg p-1 transition-colors">
                 <p className="font-mono text-xs text-muted-foreground">{exp.period}</p>

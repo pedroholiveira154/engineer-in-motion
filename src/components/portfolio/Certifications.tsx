@@ -70,11 +70,11 @@ export function Certifications() {
                     <button
                       type="button"
                       onClick={() => setSelected(c)}
-                      className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card text-left transition hover:-translate-y-0.5 hover:border-primary/50 active:scale-[0.98]"
+                      className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card text-left transition hover:-translate-y-0.5 hover:border-primary/50 active:scale-[0.98]"
                     >
                       <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-muted">
                         {c.imagem ? (
-                          <img src={c.imagem} alt="" loading="lazy" className="size-full object-contain" />
+                          <img src={c.imagem} alt="" loading="lazy" className="size-full object-contain transition-transform duration-500 ease-out group-hover:scale-105" />
                         ) : (
                           <div className="grid size-full place-items-center bg-blueprint">
                             <Award className="size-8 text-primary/70" />

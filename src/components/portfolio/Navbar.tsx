@@ -45,8 +45,9 @@ export function Navbar() {
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
+                aria-current={active === item.id ? "true" : undefined}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm transition-colors hover:text-foreground",
+                  "nav-link rounded-md px-3 py-2 text-sm transition-colors hover:text-foreground",
                   active === item.id ? "text-primary" : "text-muted-foreground",
                 )}
               >
@@ -72,7 +73,7 @@ export function Navbar() {
               <a
                 href={`#${item.id}`}
                 onClick={() => setOpen(false)}
-                className="block py-3 text-base text-muted-foreground active:text-primary"
+                className={cn("block py-3 text-base active:text-primary", active === item.id ? "text-primary" : "text-muted-foreground")}
               >
                 {item.label}
               </a>

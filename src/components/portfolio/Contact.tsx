@@ -1,14 +1,16 @@
-import { FileText, Github, Linkedin } from "lucide-react";
+import { FileText, Github, Instagram, Linkedin, Mail } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
-/** Links profissionais e currículo. */
+/** E-mail, redes profissionais e currículo. */
 export function Contact() {
   const { links } = profile;
   const items = [
+    { label: "E-mail", value: links.email, href: `mailto:${links.email}`, Icon: Mail },
     { label: "LinkedIn", value: "Perfil profissional · networking e oportunidades", href: links.linkedin, Icon: Linkedin },
     { label: "GitHub", value: "Projetos e desenvolvimento", href: links.github, Icon: Github },
+    { label: "Instagram", value: "@pedroob_7", href: links.instagram, Icon: Instagram },
     // Currículo entra na lista somente quando o PDF estiver configurado
     ...(links.resume ? [{ label: "Currículo", value: "Baixar PDF", href: links.resume, Icon: FileText }] : []),
   ];
